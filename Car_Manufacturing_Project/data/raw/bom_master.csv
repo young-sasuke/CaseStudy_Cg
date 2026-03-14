@@ -1,0 +1,8 @@
+Part_No,Part_Name,Category,Supplier,Valid_From,Valid_To
+123-ABC,Engine Mount Bolt,Fastener,SUP-09,2026-01-01,2026-12-31
+456-DEF,Transmission Bolt,Fastener,SUP-01,2026-01-01,2026-12-31
+789-GHI,Brake Assembly,Brake,SUP-03,2026-01-01,2026-12-31
+321-JKL,Steering Rod,Steering,SUP-02,2026-01-01,2026-12-31
+654-MNO,Fuel Injector,Engine,SUP-04,2026-01-01,2026-12-31
+123-abc,Fuel Tank,Suspension,sup-01,2026-01-01,2026-12-31
+def-456,Suspension Chamber,Brake,sup-02,2026-01-01,2026-12-31

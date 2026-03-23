@@ -1,9 +1,17 @@
-import asyncio
 import subprocess
+import sys
+import warnings
+warnings.filterwarnings("ignore")
 
-asyncio.set_event_loop_policy(asyncio.WindowsSelectorEventLoopPolicy())
+print("======================================")
+print("🚀 Starting Manufacturing Data Pipeline")
+print("======================================")
 
-print("Running Cleaning Step...")
+# --------------------------------------------------
+# STEP 1 — DATA CLEANING
+# --------------------------------------------------
+
+print("\n🔹 Running Cleaning Step...")
 
 subprocess.run([
     "jupyter",
@@ -13,11 +21,15 @@ subprocess.run([
     "notebook",
     "--inplace",
     "../notebooks/data_cleaning.ipynb"
-])
+], check=True)
 
-print("Cleaning completed")
+print("✅ Cleaning completed")
 
-print("Running Transformation Step...")
+# --------------------------------------------------
+# STEP 2 — DATA TRANSFORMATION
+# --------------------------------------------------
+
+print("\n🔹 Running Transformation Step...")
 
 subprocess.run([
     "jupyter",
@@ -27,7 +39,27 @@ subprocess.run([
     "notebook",
     "--inplace",
     "../notebooks/data_transformation.ipynb"
+], check=True)
+
+print("✅ Transformation completed")
+
+# --------------------------------------------------
+# STEP 3 — LAUNCH STREAMLIT DASHBOARD (NON-BLOCKING)
+# --------------------------------------------------
+
+print("\n🔹 Launching Analytics Dashboard...")
+
+subprocess.Popen([
+    sys.executable,
+    "-m",
+    "streamlit",
+    "run",
+    "../dashboard.py"
 ])
 
-print("Transformation completed")
-print("Pipeline Finished Successfully")
+print("\n✅ Dashboard launched successfully!")
+print("👉 Open: http://localhost:8501")
+
+print("\n======================================")
+print("🎉 Pipeline Finished Successfully")
+print("======================================")
